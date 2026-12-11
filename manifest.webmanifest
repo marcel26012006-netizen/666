@@ -1,7 +1,7 @@
 {
   "name": "Czynsz Krwi",
   "short_name": "Czynsz Krwi",
-  "description": "Roguelike slot-builder w stylu pixel art. Kręć, buduj synergie, spłacaj czynsz.",
+  "description": "Roguelike slot-builder o bogach wielu mitologii: spłać czynsz, buduj pulę symboli i drzewko umiejętności.",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",

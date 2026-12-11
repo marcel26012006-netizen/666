@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Czynsz Krwi</title>
-<meta name="claude:search" content="Czynsz Krwi to mobilna gra roguelike typu slot-builder w stylu pixel art: kręcisz automatem 5x3, a 30 symboli punktuje przez sąsiedztwo, zjadanie, wybuchy i mnożniki. Budujesz pulę symboli, zbierasz przeklęte relikty, rozwijasz drzewko 42 umiejętności i spłacasz rosnący czynsz. Meta-progresja w Czarnym Kasynie za Żetony Krwi i cztery maszyny startowe. Ciemny klimat retro CRT, dźwięki 8-bit.">
+<meta name="claude:search" content="Czynsz Krwi to mobilna gra roguelike typu slot-builder w stylu pixel art o bogach z wielu mitologii (greckiej, słowiańskiej, celtyckiej, nordyckiej, egipskiej): kręcisz automatem 5x3, a 30 symboli punktuje przez sąsiedztwo, zjadanie, wybuchy i mnożniki. Budujesz pulę symboli, zbierasz przeklęte relikty, rozwijasz drzewko 42 umiejętności i spłacasz rosnący czynsz. Meta-progresja w Czarnym Kasynie za Żetony Krwi i pięć panteonów startowych. Ciemny klimat retro CRT, dźwięki 8-bit.">
 <meta name="theme-color" content="#07050a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -183,6 +183,7 @@ svg{display:block}
 #menuArt svg:nth-child(2){animation-delay:.3s}#menuArt svg:nth-child(3){animation-delay:.6s}
 @keyframes bob{50%{transform:translateY(-6px)}}
 #menuOv .btn{flex:none;min-height:54px;font-size:11px}
+#menuSub{font-family:'Press Start 2P',monospace;font-size:10px;text-align:center;color:var(--cyan);letter-spacing:2px;text-shadow:0 0 8px rgba(95,242,255,.7)}
 #menuStats{font-size:18px;color:var(--mut);text-align:center;line-height:1.15}
 #menuStats b{color:var(--gold);font-weight:normal}
 /* drzewko */
@@ -303,6 +304,7 @@ svg{display:block}
  <div class="ov" id="menuOv"><div class="inner">
   <div id="menuArt"></div>
   <div id="menuTitle">CZYNSZ<br><span>KRWI</span></div>
+  <div id="menuSub">DANINA DLA BOGÓW</div>
   <div id="menuStats"></div>
   <button class="btn gld" id="mContinue">KONTYNUUJ</button>
   <button class="btn pri" id="mNew">NOWA GRA</button>
@@ -319,55 +321,55 @@ svg{display:block}
 const PAL={y:'#f7c948',Y:'#a8740c',w:'#f2ecdc',W:'#b8ab98',r:'#d81b3a',R:'#6e0b1c',g:'#39ff14',G:'#168a12',k:'#1a1420',K:'#3a3040',b:'#8a5526',B:'#4a2a10',n:'#c08040',s:'#a8a8b8',S:'#55556a',l:'#d8d8e0',c:'#5ff2ff',C:'#1a8aa8',p:'#b04bff',P:'#4a1a7a',o:'#ff8a1a',O:'#a04a00',e:'#1fd07a',E:'#0a7a40',h:'#e8b48a',H:'#a8704a',m:'#ff7ab8',M:'#b03a78',x:'#000000',z:'#ffffff'};
 const ART={
 coin:["...yyyy...","..yYYYYy..",".yYyyyyYy.","yYyyYYyyYy","yYyYyyyyYy","yYyYyyyyYy","yYyyYYyyYy",".yYyyyyYy.","..yYYYYy..","...yyyy..."],
-cherry:["......GG..",".....GGG..","....G..G..","...G...G..","..G....G..",".rrr..rrr.","rrwrrrrwrr","rrrrRrrrrR","RrrR.RrrR.",".RR...RR.."],
-chest:["..........",".bbbbbbbb.","bBBBBBBBBb","bbbbbbbbbb","BBBByyBBBB","bbbbYybbbb","bbbbyybbbb","bBBBBBBBBb","bbbbbbbbbb","BBBBBBBBBB"],
-key:["..........",".yyy......","yYyYy.....","yy.yyyyyyy","yYyYy..y.y",".yyy...y.y","..........","..........","..........",".........."],
-stone:["..........","..........","..........","...SSSS...","..SlllsS..",".SlsssssS.",".SssssSsS.",".SsSsssSS.","..SSSSSS..",".........."],
+cherry:["....G.....","....bG....","..yyByyy..",".yyyyyywy.","yyyyyyywyy","yyyyyyyyyy","yYyyyyyyyy",".yYyyyyyy.","..yYYyyy..","...YYYY..."],
+chest:["..........","..wwwwww..",".wWWWWWWw.","wwwwwwwwww","wYyYyYyYyw","wyyyrryyyw","wYyYyYyYyw","wyyyyyyyyw","wwwwwwwwww","WWWWWWWWWW"],
+key:["..........",".sss......","sSrSs.....","ss.sssssss","sSrSs..S.S",".sss...S.S","..........","..........","..........",".........."],
+stone:["..........","...SSSS...","..SsssSS..",".SscsssSS.",".SsccsssS.",".SscsssSS.",".SscssssS.",".SsscsssS.",".SSSSSSSS.",".........."],
 bone:["..........","..........","ww......ww","wWw....wWw",".wwwwwwww.",".wWWWWWWw.","wWw....wWw","ww......ww","..........",".........."],
 seed:["..........","....G.....","...GgG....","....G.....","...nnn....","..nbbbn...","..nbBbn...","..nbbbn...","...nnn....","..BBBBBB.."],
-horseshoe:["..........",".ss....ss.",".sS....Ss.",".sS....Ss.",".sS....Ss.",".ssS..Sss.","..ssSSss..","...ssss...","..........",".........."],
-skull:["..wwwwww..",".wwwwwwww.","wwwwwwwwww","wxxwwwxxwW","wxxwwwxxwW","wwwwxwwwwW",".wwwwwwwW.","..wxwxwxW.","..wwwwwW..",".........."],
-bomb:[".......o.y","......y.o.",".....b....","...SkkK...","..kkkkkK..",".kkwkkkkK.",".kwkkkkkK.",".kkkkkkkK.","..kkkkkK..","...KKKK..."],
+horseshoe:["....gg....","...g..g...","...g..g...","..gg..gg..",".g.gggg.g.","g..g..g..g","g.g....g.g",".gg....gg.","..gggggg..",".........."],
+skull:["y.r.y.r.y.","..wwwwww..","wwwwwwwwww","wxxwwwxxwW","wxxwwwxxwW","wwwwxwwwwW",".wwwwwwwW.","..wxwxwxW.","..wwwwwW..",".........."],
+bomb:["..KKKK....",".KSSSSK...","KSSSSSSKK.","KSSSSSSSSK",".KKKyyKKK.","....yy....","...yy.....","..yyyyy...","....yy....","....y....."],
 diamond:["..........","..cccccc..",".cwcccCwc.","cccccccccC",".cCcccccC.","..cCccCc..","...cCCc...","....cc....","..........",".........."],
 sunflower:["..y.yy.y..",".yyyyyyyy.","yyyBbbByyy",".yBbBBbBy.","yyBbBBbByy",".yyBbbByy.","..yyyyyy..","....G.....","...GGG.G..","....G.GG.."],
-magnet:["..........",".rrr..sss.",".rrr..sss.",".rR....sS.",".rR....sS.",".rR....sS.",".rrRrrsSs.","..rrrsss..","..........",".........."],
-dog:["..........",".B......B.",".Bnn..nnB.","..nnnnnn..","..nxnnxn..","..nnnnnn..","...nkkn...","...nnnn...","..nn..nn..",".........."],
-thief:["...kkkk...","..kkkkkk..",".kkkkkkkk.",".hhhhhhhh.",".kkwkkwkk.",".hhhhhhhh.","..hhkkhh..","...hhhh...","..KKKKKK..",".KKKKKKKK."],
-bartender:["...kkkk...","..kkkkkk..","..hhhhhh..","..hxhhxh..","..hhhhhh..","...hkkh...",".wwwrrwww.",".wwrrrrww.",".www..www.",".wwwwwwww."],
+magnet:["..........","...yyyy...","..yYwwYy..",".yY....Yy.",".yY....Yy.",".yY....Yy.",".yY....Yy.","..yYYYYy..","...yyyy...",".........."],
+dog:["S..S..S..S",".SS.SS.SS.",".rS.Sr.rS.",".SS.SS.SS.","..SKKKKS..","..SSSSSS..","..SSSSSS..","...SSSS...","..SS..SS..",".........."],
+thief:["g........g","gg.GGGG.gg",".gGGGGGGg.","..hhhhhh..","..hxhhxh..","..hhhhhh..","...hrrh...","...hhhh...","..GGGGGG..",".GGGGGGGG."],
+bartender:["..G.GG.G..",".GGkkkkGG.","..kkkkkk..","..hhhhhh..","..hxhhxh..","..hhhhhh..","...hhhh...",".ppppppp..",".pPpppPp..",".ppppppp.."],
 clover:["..gg..gg..",".gggggggg.",".ggGggGgg.","..gggggg..",".gggggggg.",".ggGggGgg.","..gg..gg..","....GG....",".....GG...","......G..."],
-seven:["rrrrrrrrr.","rwwwwwwrR.","RRRRRwrR..",".....rrR..","....rrR...","...rrR....","...rrR....","..rrR.....","..rrR.....","..RR......"],
-dcoin:["..yyyy....",".yYYYYy...","yYyyyyYy..","yYyYyyYyy.",".yYYYYyYYy","..yyyyyyyY","...yYyyyYy","...yyYYyy.","....yyyy..",".........."],
-idol:["...yyyy...","..yYyyYy..","..yxyyxy..","..yyYYyy..","...yyyy...",".yyyyyyyy.","y.yyYYyy.y","..yyyyyy..","..yy..yy..",".YYYYYYYY."],
+seven:["..........","..yyyyyy..",".y......y.","yywwxxwwyy",".ywwxxwwy.","..yyyyyy..","....y..y..","....y...y.","...y...y..","....yyy..."],
+dcoin:["....yy....","..y.yy.y..",".yYyyyyYy.","..yyYYyy..",".yYyyyyYy.","y.yYyyYy.y",".yYyyyyYy.","y.yyyyyy.y","..yY..Yy..","...y..y..."],
+idol:["..y....y..","..yy..yy..","..yyyyyy..","..yxyyxy..","..yyyyyy..","...yYYy...","...yyyy...","..yyyyyy..","..yyyyyy..",".YYYYYYYY."],
 vampire:["...kkkk...","..kkkkkk..",".kkwwwwkk.",".kwrwwrwk.","..wwwwww..","..wwkkww..","...w..w...","rr.kkkk.rr","rrrkkkkrrr","rrrkkkkrrr"],
 doll:["...bbbb...","..bBBBBb..","..bxBBxb..","s.bBrrBb..",".s.bbbb...",".bsbbbbbb.","b..bbbb..b","...brrb...","...b..b...","..bb..bb.."],
-gambler:["..........",".wwwwwwww.",".wxwwwwxw.",".wwwwwwww.",".wwwxxwww.",".wwwxxwww.",".wwwwwwww.",".wxwwwwxw.",".wwwwwwwW.","..WWWWWWW."],
-piggy:["..........","....yy....","..mmmmmm..",".mmmmmmmmm","mmxmmmmmmm","mmmmmmmmM.",".mmmmmmmM.","..mm..mm..","..........",".........."],
+gambler:["...yyyy...","..y.ry.y..",".y.r..y.y.","y..rwwy..y","yrrrwwyyyy","y..ywwr..y",".y.y..r.y.","..y.yr.y..","...yyyy...","....YY...."],
+piggy:["..g.g.g...","...ggg....","..........","SSSSSSSSSS",".SKKKKKKS.",".SKKgKKKS.",".SKKKKKKS.","..SKKKKS..","..S....S..",".........."],
 pact:[".SsssssssS","SKKKKKKKKS",".wWwwwwWw.",".wrwwwwrw.",".wwrwwrww.",".wwwrrwww.",".wwrwwrww.",".wrwwwwrw.",".wwwwwwWw.","SKKKKKKKKS"],
-king:["y..y..y..y","yy.yy.yy.y","yyyyyyyyyy","..hhhhhh..","..hxhhxh..","..hhhhhh..","..hhrrhh..",".rrrrrrrr.","rrryrryrrr","rrrrrrrrrr"],
-crown:["..........","y...y...y.","yy.yyy.yy.","yyyyryyyy.","yyyyyyyyy.","yYyrYcYyY.","yyyyyyyyy.","YYYYYYYYY.","..........",".........."],
-hole:["...pppp...","..pPPPPp..",".pPkkkkPp.","pPkkxxkkPp","pPkxxxxkPp","pPkxxxxkPp","pPkkxxkkPp",".pPkkkkPp.","..pPPPPp..","...pppp..."],
+king:["...rrrr...","..rryyrr..","..ryyyyr..","..rryyrr..","...rrrr...","...yyyy...","..yyxyyy..","..yyyyYYo.","...yyyy...","..yYYYYy.."],
+crown:["....y.....","...yy.....","y...y...y.","yy.yyy.yy.","yyyyryyyy.","yyyyyyyyy.","yYyrYcYyY.","yyyyyyyyy.","YYYYYYYYY.",".........."],
+hole:["S........S","SS......SS","SSSSSSSSSS","SrSSSSSrSS",".SSSSSSSS.","..SSwwSS..","..SwkkwS..","...SwwS...","s.s.s.s.s.",".s.s.s.s.s"],
 phoenix:["....oo....","...ory....","o..rrr..o.","oo.rrr.oo.","rooorrroor",".rrrrrrrr.","..rrrrrr..","...rooo...","..o.o.o...","..o...o..."],
-phil:["....rr....","...rRRr...","..rRrrRr..",".rRryyrRr.","rRryyyyrRr","rRryyyyrRr",".rRryyrRr.","..rRrrRr..","...rRRr...","....rr...."],
+phil:["...y.y....","..yy.yy.y.","..yy.yy.yy","..yy.yy.yy","y.yyyyyyyy","yyyyyyyyyy",".yyyyyyyy.","..yyyyyy..","...yyyy...","...YYYY..."],
 gphoenix:{from:'phoenix',map:{r:'y',o:'z',R:'Y'}},
 gcoin:{from:'coin',map:{Y:'o'}},
 rubble:["..........","...S......","..SKS..S..",".SKKKS.KS.","SKKSKKSKKS","KSKKKSKKSK","..........","..........","..........",".........."],
 lock:["...cccc...","..c....c..","..c....c..",".CCCCCCCC.",".CccccccC.",".Ccc..ccC.",".Cccc.ccC.",".CccccccC.",".CCCCCCCC.",".........."],
 ice:["....c.....",".c..c..c..","..c.c.c...","...ccc....","ccccwcccc.","...ccc....","..c.c.c...",".c..c..c..","....c.....",".........."],
 eye:["..........","...RRRR...",".RRwwwwRR.","RwwwmmwwwR","RwwmxxmwwR","RwwmxxmwwR",".RwwmmwwR.","..RRRRRR..","...m..m...","...m......"],
-paw:["r.r.r...","rrrrr...",".rrrrr..",".rRrrr..","..rrrr..","...rr...","..R.....","..R.R..."],
+paw:["..g..g..","...gg...","gg.gg.gg",".gggggg.","..gwwg..","...ww...","...G....","...G...."],
 tooth:[".yyyyyy.","yyyyyyyy","yYyyyyYy","yyyyyyyy",".yyyyyy.",".yy..yy.",".yY..Yy.",".Y....Y."],
 master:[".ccc....","c.c.c...",".ccc....","..c.....","..c.....","..ccc...","..c.....","..cc...."],
-shoe:["y......y","yY....Yy","yY....Yy","yY....Yy",".yY..Yy.",".yyYYyy.","..yyyy..","........"],
+shoe:["..rrrr..",".rRrrRr.","rrRrRrrr","rRrrRrRr","rrRrrRrr",".rrRrrr.","..rrrr.r","......rr"],
 contract:["wwwwwww.","wWWWWWw.","wrrrrrw.","wWWWWWw.","wrrrw.w.","wWWWWWw.","w.rRr.w.","wwwwwww."],
-rmagnet:["oo...oo.","oO...Oo.","oO...Oo.","oO...Oo.","oOO.OOo.",".ooooo..","..OOO...","........"],
-skullo:[".wwwwww.","wwwwwwww","wkkwwkkw","wwwwwwww",".wwkkww.","..wwww..","gggg....","gggGGGGG"],
-emerald:["...ee...","..eEEe..",".eEeeEe.","eEeeeeEe",".eEeeEe.","..eEEe..","...ee...","........"],
+rmagnet:["...cc...","..cCCc..","..yyyy..",".y....y.","y......y","y......y",".y....y.","..yyyy.."],
+skullo:[".wwwSSS.","wwwwSSSS","wxwwSxSS","wwwwSSSS",".wwwSSS.","..wwSS..","..wwSS..","...wS..."],
+emerald:["..yyy...",".y...y..",".y...y..","..yyy...","yyyyyyy.","...y....","...y....","...y...."],
 cup:["yyyyyyy.","yrrrrry.",".yrrry..","..yyy...","...y....","...y....","..yyy...",".yyyyy.."],
 mirror:[".ssssss.","sccccccs","scwcccCs","sccwccCs","scccwccs","sCcccwcs","sccccccs",".ssssss."],
-watch:["...yy...","..yyyy..",".ywwwwy.","ywwkwwwy","ywwkkkwy","ywwwwwwy",".ywwwwy.","..yyyy.."],
+watch:["yyyyyyy.",".wwwww..","..www...","...y....","..wyw...",".wwwww..","wwwwwww.","yyyyyyy."],
 cat:["k.....k.","kk...kk.","kkkkkkk.","kgkkkgk.","kkkkkkk.",".kkmkk..","..kkk...",".kkkkk.."],
 horn:["......yy",".....yyY","...yyyY.",".yyyYY..","gyYY....","rgy.....","ogr.....",".o......"],
-ring:["...cc...","..cCCc..","..yyyy..",".y....y.","y......y","y......y",".y....y.","..yyyy.."]
+ring:["...yy...","..yYYy..","...yy...","..bbbb..",".bbnbbb.","bbbnbbbb","bbnnnbbb",".bbbbbb."]
 };
 const svgCache={};
 function rowsOf(name){const a=ART[name];if(Array.isArray(a))return a;return ART[a.from].map(r=>[...r].map(ch=>a.map[ch]||ch).join(''))}
@@ -382,38 +384,38 @@ function pix(name){
 
 /* ======================= SYMBOLE (30 + 2 pochodne) ======================= */
 const SYM={
- coin:{n:'Moneta',r:'C',b:1,t:['coin'],d:'+1 złota.',sy:'Magnes, Słonecznik i Zardzewiały Magnes ją wzmacniają. Czaszka ją niszczy, Złodziej kradnie.'},
- cherry:{n:'Wiśnia',r:'C',b:1,t:['fruit'],d:'+1 złota, +1 za każdą sąsiednią Wiśnię.',sy:'Barman daje owocom +1. Katalizator podwaja premię.'},
- chest:{n:'Skrzynia',r:'C',b:1,t:[],d:'+1 złota. Otwarta przez sąsiedni Klucz daje +15; oba znikają.',sy:'Klucz, Skarbiec (+20), Klucz Uniwersalny (+25).'},
- key:{n:'Klucz',r:'C',b:1,t:[],d:'+1 złota. Otwiera sąsiednią Skrzynię i zgarnia jej skarb.',sy:'Skrzynia. Magnetyzm wydłuża zasięg.'},
- stone:{n:'Kamyk',r:'C',b:0,t:[],d:'Nic nie daje. Zapycha bęben.',sy:'Kamień Filozoficzny zmienia go w Złotą Monetę, Laleczka w Diament.'},
- bone:{n:'Kość',r:'C',b:1,t:[],d:'+1 złota. Pies zjada ją za +8.',sy:'Pies, Cmentarzysko.'},
- seed:{n:'Ziarno',r:'C',b:1,t:['plant'],d:'+1 złota. Po 3 spinach na planszy wyrasta w Słonecznik.',sy:'Hodowla i Zegarek Kieszonkowy przyspieszają wzrost.'},
- horseshoe:{n:'Podkowa',r:'C',b:1,t:[],d:'+1 złota, +2 więcej, gdy leży w rogu planszy.',sy:'Rogi to 4 narożne pola siatki.'},
- skull:{n:'Czaszka',r:'U',b:4,t:[],d:'+4 złota. Niszczy każdą sąsiednią Monetę.',sy:'Cmentarzysko, Czaszkometr, Cyrograf, Złoty Ząb.'},
- bomb:{n:'Bomba',r:'U',b:0,t:[],d:'Po 3 spinach wybucha: +25 złota, niszczy sąsiadów i blokuje pole na 1 spin.',sy:'Zegarek Kieszonkowy: wybuch po 2 spinach. Feniks odradza się po wybuchu.'},
- diamond:{n:'Diament',r:'U',b:5,t:['gem'],d:'+5 złota, +1 za każdy inny Diament na planszy.',sy:'Złoty Bożek obok Diamentu x2. Diamentowy Szlif +2.'},
- sunflower:{n:'Słonecznik',r:'U',b:3,t:['plant'],d:'+3 złota, +1 za każdą sąsiednią monetę.',sy:'Alchemia x2, Hodowla +2. Wyrasta z Ziarna.'},
- magnet:{n:'Magnes',r:'U',b:1,t:[],d:'+1 złota, +1 za każdą monetę na całej planszy.',sy:'Monety, Podwójne i Złote Monety.'},
- dog:{n:'Pies',r:'U',b:2,t:['creature'],d:'+2 złota. Zjada sąsiednie Kości: +8 za każdą.',sy:'Kość. Wampir może go wyssać.'},
- thief:{n:'Złodziej',r:'U',b:2,t:['creature'],d:'+2 złota. Kradnie sąsiednie monety – każda na stałe +2 do jego wartości.',sy:'Monety. Rośnie przez cały run.'},
- bartender:{n:'Barman',r:'U',b:2,t:['creature'],d:'+2 złota. Każdy owoc na planszy +1.',sy:'Wiśnie.'},
- clover:{n:'Koniczyna',r:'R',b:0,t:['plant'],d:'Mnoży wartość sąsiadów x2.',sy:'Czterolistna x3, Zakrwawiona Łapa +0,5, Reakcja Łańcuchowa: zasięg 2.'},
- seven:{n:'Siódemka',r:'R',b:7,t:[],d:'+7 złota. Gdy na planszy są 3+ Siódemki, każda x3.',sy:'Król Hazardu mnoży Siódemki x2.'},
- dcoin:{n:'Podwójna Moneta',r:'R',b:4,t:['coin'],d:'+4 złota.',sy:'Liczy się jako moneta (Magnes, Słonecznik, Złodziej).'},
- idol:{n:'Złoty Bożek',r:'R',b:5,t:[],d:'+5 złota. Obok Diamentu x2.',sy:'Diament.'},
- vampire:{n:'Wampir',r:'R',b:4,t:['creature'],d:'+4 złota. Wysysa sąsiednie istoty: +12 za każdą.',sy:'Istoty: Pies, Złodziej, Barman, Hazardzista, Król, Feniks.'},
- doll:{n:'Przeklęta Laleczka',r:'R',b:-2,t:['cursed'],d:'-2 złota. Co spin zmienia losowy pospolity symbol na planszy w Diament.',sy:'Cyrograf: brak straty obok Czaszki.'},
- gambler:{n:'Hazardzista',r:'R',b:0,t:['creature'],d:'Losowo od -5 do +20 złota.',sy:'Czarny Kot: nigdy na minusie.'},
- piggy:{n:'Skarbonka',r:'R',b:2,t:[],d:'+2 złota i odkłada 2 co spin. Gdy uzbiera 20, pęka: +40 złota.',sy:'Cierpliwość popłaca.'},
- pact:{n:'Pakt z Diabłem',r:'E',b:-6,t:['cursed'],d:'-6 złota, ale mnoży sąsiadów x3.',sy:'Krwawy Rytuał: +5 zamiast -6. Cyrograf.'},
- king:{n:'Król Hazardu',r:'E',b:15,t:['creature'],d:'+15 złota. Wszystkie Siódemki na planszy x2.',sy:'Siódemki.'},
- crown:{n:'Korona',r:'E',b:10,t:[],d:'+10 złota. W górnym rzędzie x2.',sy:'Pozycja ma znaczenie.'},
- hole:{n:'Czarna Dziura',r:'E',b:0,t:[],d:'Pochłania sąsiedni symbol i na stałe dodaje jego wartość bazową do swojej (min. +1).',sy:'Rośnie bez końca.'},
- phoenix:{n:'Feniks',r:'E',b:5,t:['creature'],d:'+5 złota. Zniszczony odradza się jako Złoty Feniks (+15).',sy:'Bomba, Wampir, Czarna Dziura – śmierć to awans.'},
- phil:{n:'Kamień Filozoficzny',r:'E',b:2,t:[],d:'+2 złota. Zmienia sąsiednie pospolite symbole w Złote Monety (+4).',sy:'Kamyki i Kości stają się złotem.'},
+ coin:{n:'Obol',r:'C',b:1,t:['coin'],d:'+1 złota. Grecka moneta dla przewoźnika dusz.',sy:'Pierścień Draupnir, Słonecznik Dażboga i Pierścień Andvarego go wzmacniają. Czaszka Marzanny go niszczy, Loki kradnie.'},
+ cherry:{n:'Jabłko Idunn',r:'C',b:1,t:['fruit'],d:'+1 złota, +1 za każde sąsiednie Jabłko Idunn.',sy:'Dionizos daje owocom +1. Katalizator podwaja premię.'},
+ chest:{n:'Puszka Pandory',r:'C',b:1,t:[],d:'+1 złota. Otwarta przez sąsiedni Klucz Hadesu daje +15; oba znikają.',sy:'Klucz Hadesu, Skarbiec (+20), Klucz Janusa (+25).'},
+ key:{n:'Klucz Hadesu',r:'C',b:1,t:[],d:'+1 złota. Otwiera sąsiednią Puszkę Pandory i zgarnia jej skarb.',sy:'Puszka Pandory. Długie Cienie wydłużają zasięg.'},
+ stone:{n:'Kamień Runiczny',r:'C',b:0,t:[],d:'Nic nie daje. Milczące runy zapychają bęben.',sy:'Ręka Midasa zmienia go w złoto, Laleczka Baby Jagi w Brisingamen.'},
+ bone:{n:'Kość Ofiarna',r:'C',b:1,t:[],d:'+1 złota. Cerber zjada ją za +8.',sy:'Cerber, Cmentarzysko.'},
+ seed:{n:'Ziarno Demeter',r:'C',b:1,t:['plant'],d:'+1 złota. Po 3 spinach na planszy wyrasta w Słonecznik Dażboga.',sy:'Hodowla i Klepsydra Kronosa przyspieszają wzrost.'},
+ horseshoe:{n:'Trykwetra',r:'C',b:1,t:[],d:'+1 złota, +2 więcej, gdy leży w rogu planszy. Celtycki węzeł trzech mocy.',sy:'Rogi to 4 narożne pola siatki.'},
+ skull:{n:'Czaszka Marzanny',r:'U',b:4,t:[],d:'+4 złota. Słowiańska bogini śmierci niszczy każdy sąsiedni Obol.',sy:'Cmentarzysko, Maska Hel, Cyrograf Welesa, Ząb Smoka.'},
+ bomb:{n:'Piorun Peruna',r:'U',b:0,t:[],d:'Po 3 spinach uderza: +25 złota, poraża sąsiadów i blokuje pole na 1 spin.',sy:'Klepsydra Kronosa: grom po 2 spinach. Feniks odradza się po uderzeniu.'},
+ diamond:{n:'Brisingamen',r:'U',b:5,t:['gem'],d:'+5 złota, +1 za każdy inny Brisingamen na planszy. Naszyjnik Frei.',sy:'Posążek Bastet obok niego x2. Szlif Brisingamen +2.'},
+ sunflower:{n:'Słonecznik Dażboga',r:'U',b:3,t:['plant'],d:'+3 złota, +1 za każdą sąsiednią monetę.',sy:'Łaska Dażboga x2, Hodowla +2. Wyrasta z Ziarna Demeter.'},
+ magnet:{n:'Pierścień Draupnir',r:'U',b:1,t:[],d:'+1 złota, +1 za każdą monetę na całej planszy. Pierścień Odyna, który rodzi złoto.',sy:'Obole, Skarabeusze i Złoto Midasa.'},
+ dog:{n:'Cerber',r:'U',b:2,t:['creature'],d:'+2 złota. Zjada sąsiednie Kości Ofiarne: +8 za każdą.',sy:'Kość Ofiarna. Strzyga może go wyssać.'},
+ thief:{n:'Loki',r:'U',b:2,t:['creature'],d:'+2 złota. Kradnie sąsiednie monety – każda na stałe +2 do jego wartości.',sy:'Monety. Rośnie przez cały run.'},
+ bartender:{n:'Dionizos',r:'U',b:2,t:['creature'],d:'+2 złota. Każdy owoc na planszy +1.',sy:'Jabłka Idunn.'},
+ clover:{n:'Koniczyna Druidów',r:'R',b:0,t:['plant'],d:'Mnoży wartość sąsiadów x2.',sy:'Czterolistna x3, Jemioła Druidów +0,5, Reakcja Łańcuchowa: zasięg 2.'},
+ seven:{n:'Oko Horusa',r:'R',b:7,t:[],d:'+7 złota. Gdy na planszy są 3+ Oczy Horusa, każde x3.',sy:'Ra mnoży Oczy Horusa x2.'},
+ dcoin:{n:'Złoty Skarabeusz',r:'R',b:4,t:['coin'],d:'+4 złota. Liczy się jako moneta.',sy:'Pierścień Draupnir, Słonecznik Dażboga, Loki.'},
+ idol:{n:'Posążek Bastet',r:'R',b:5,t:[],d:'+5 złota. Obok Brisingamen x2.',sy:'Brisingamen.'},
+ vampire:{n:'Strzyga',r:'R',b:4,t:['creature'],d:'+4 złota. Słowiańska upiorzyca wysysa sąsiednie istoty: +12 za każdą.',sy:'Istoty: Cerber, Loki, Dionizos, Fortuna, Ra, Feniks.'},
+ doll:{n:'Laleczka Baby Jagi',r:'R',b:-2,t:['cursed'],d:'-2 złota. Co spin zmienia losowy pospolity symbol na planszy w Brisingamen.',sy:'Cyrograf Welesa: brak straty obok Czaszki.'},
+ gambler:{n:'Fortuna',r:'R',b:0,t:['creature'],d:'Rzymska bogini kręci kołem: losowo od -5 do +20 złota.',sy:'Kot Frei: nigdy na minusie.'},
+ piggy:{n:'Kocioł Dagdy',r:'R',b:2,t:[],d:'+2 złota i gromadzi 2 co spin. Gdy uzbiera 20, przelewa się: +40 złota.',sy:'Celtycki kocioł obfitości. Cierpliwość popłaca.'},
+ pact:{n:'Pakt z Anubisem',r:'E',b:-6,t:['cursed'],d:'-6 złota, ale mnoży sąsiadów x3.',sy:'Krwawy Rytuał: +5 zamiast -6. Cyrograf Welesa.'},
+ king:{n:'Ra',r:'E',b:15,t:['creature'],d:'+15 złota. Bóg słońca mnoży wszystkie Oczy Horusa na planszy x2.',sy:'Oko Horusa.'},
+ crown:{n:'Korona Zeusa',r:'E',b:10,t:[],d:'+10 złota. W górnym rzędzie (na Olimpie) x2.',sy:'Pozycja ma znaczenie.'},
+ hole:{n:'Fenrir',r:'E',b:0,t:[],d:'Pożera sąsiedni symbol i na stałe dodaje jego wartość bazową do swojej (min. +1).',sy:'Wilk rośnie aż do Ragnaröku.'},
+ phoenix:{n:'Feniks',r:'E',b:5,t:['creature'],d:'+5 złota. Zniszczony odradza się jako Złoty Feniks (+15).',sy:'Piorun Peruna, Strzyga, Fenrir – śmierć to awans.'},
+ phil:{n:'Ręka Midasa',r:'E',b:2,t:[],d:'+2 złota. Zmienia sąsiednie pospolite symbole w Złoto Midasa (+4).',sy:'Kamienie Runiczne i Kości stają się złotem.'},
  gphoenix:{n:'Złoty Feniks',r:'E',b:15,t:['creature'],d:'+15 złota. Odrodzony z popiołów; drugiej śmierci nie przeżyje.',noOffer:1},
- gcoin:{n:'Złota Moneta',r:'R',b:4,t:['coin'],d:'+4 złota. Dzieło Kamienia Filozoficznego.',noOffer:1}
+ gcoin:{n:'Złoto Midasa',r:'R',b:4,t:['coin'],d:'+4 złota. Wszystko, czego dotknie Midas.',noOffer:1}
 };
 const RAR={C:'Pospolity',U:'Niepospolity',R:'Rzadki',E:'Epicki'};
 const TAGN={coin:'Moneta',fruit:'Owoc',creature:'Istota',plant:'Roślina',cursed:'Przeklęty',gem:'Klejnot'};
@@ -421,49 +423,50 @@ const OFFERABLE=Object.keys(SYM).filter(k=>!SYM[k].noOffer);
 
 /* ======================= RELIKTY ======================= */
 const RELICS={
- paw:{n:'Zakrwawiona Łapa',d:'Koniczyny mnożą sąsiadów x2,5 zamiast x2.'},
- tooth:{n:'Złoty Ząb',d:'Każda zniszczona Moneta daje +3 złota.'},
- master:{n:'Klucz Uniwersalny',d:'Skrzynie dają +5 bez Klucza, a otwarte Kluczem +25.'},
- shoe:{n:'Podkowa Szczęścia',d:'Najsłabszy symbol w każdej ofercie awansuje o 1 stopień rzadkości.'},
- contract:{n:'Cyrograf',d:'Przeklęte symbole nie odejmują złota, jeśli sąsiadują z Czaszką.'},
- rmagnet:{n:'Zardzewiały Magnes',d:'Monety +1 złota za każdą przyległą monetę.'},
- skullo:{n:'Czaszkometr',d:'Czaszki +1 złota za każde puste pole na planszy.'},
- emerald:{n:'Szmaragdowa Kość',d:'Symbole rzadkie i epickie +1 złota bazowo.'},
- watch:{n:'Zegarek Kieszonkowy',d:'Bomby wybuchają, a Ziarna wyrastają po 2 spinach.'},
- cat:{n:'Czarny Kot',d:'Hazardzista nigdy nie wypada na minusie.'},
- cup:{n:'Krwawy Kielich',d:'+1 spin w każdej rundzie czynszu.',rare:1},
- mirror:{n:'Pęknięte Lustro',d:'+10% szansy na złote warianty symboli.',rare:1},
- horn:{n:'Róg Obfitości',d:'+1 symbol w każdej ofercie.',rare:1},
- ring:{n:'Pierścień Lichwiarza',d:'Po każdym spinie 3% odsetek od złota (maks. 20).',rare:1}
+ paw:{n:'Jemioła Druidów',d:'Koniczyny Druidów mnożą sąsiadów x2,5 zamiast x2.'},
+ tooth:{n:'Ząb Smoka',d:'Każdy zniszczony Obol daje +3 złota.'},
+ master:{n:'Klucz Janusa',d:'Puszki Pandory dają +5 bez Klucza, a otwarte Kluczem +25.'},
+ shoe:{n:'Nić Ariadny',d:'Najsłabszy symbol w każdej ofercie awansuje o 1 stopień rzadkości.'},
+ contract:{n:'Cyrograf Welesa',d:'Przeklęte symbole nie odejmują złota, jeśli sąsiadują z Czaszką Marzanny.'},
+ rmagnet:{n:'Pierścień Andvarego',d:'Monety +1 złota za każdą przyległą monetę.'},
+ skullo:{n:'Maska Hel',d:'Czaszki Marzanny +1 złota za każde puste pole na planszy.'},
+ emerald:{n:'Ankh',d:'Symbole rzadkie i epickie +1 złota bazowo.'},
+ watch:{n:'Klepsydra Kronosa',d:'Pioruny Peruna uderzają, a Ziarna Demeter wyrastają po 2 spinach.'},
+ cat:{n:'Kot Frei',d:'Fortuna nigdy nie wypada na minusie.'},
+ cup:{n:'Miód Poezji',d:'+1 spin w każdej rundzie czynszu.',rare:1},
+ mirror:{n:'Lustro Amaterasu',d:'+10% szansy na złote warianty symboli.',rare:1},
+ horn:{n:'Róg Amaltei',d:'+1 symbol w każdej ofercie.',rare:1},
+ ring:{n:'Sakwa Hermesa',d:'Po każdym spinie 3% odsetek od złota (maks. 20).',rare:1}
 };
 
 /* ======================= MASZYNY I META ======================= */
 const MACH={
- bandit:{n:'Stary Bandyta',art:'seven',cost:0,pool:['coin','coin','coin','cherry','key','chest'],d:'Klasyczny balans. Monety, Wiśnia, Klucz i Skrzynia.'},
- altar:{n:'Ołtarz Krwi',art:'pact',cost:80,pool:['pact','skull','coin','coin','coin','cherry'],d:'Start z Paktem i Czaszką. Nagrody +50%, ale czynsz rośnie o 25% szybciej.'},
- jungle:{n:'Dżungla Monet',art:'clover',cost:60,pool:['seed','seed','clover','cherry','cherry','cherry','coin'],d:'Ziarna, Koniczyna i Wiśnie. Wzrost i sąsiedztwo.'},
- boom:{n:'Seryjny Wybuch',art:'bomb',cost:100,pool:['bomb','bomb','key','key','chest','chest','coin'],d:'Bomby, Klucze i Skrzynie. Niszczenie i wybuchy.'}
+ bandit:{n:'Olimp',art:'crown',cost:0,pool:['coin','coin','coin','cherry','key','chest'],d:'Panteon grecki. Obole, Jabłko, Klucz Hadesu i Puszka Pandory. Klasyczny balans.'},
+ altar:{n:'Duat',art:'pact',cost:80,pool:['pact','skull','coin','coin','coin','cherry'],d:'Egipskie zaświaty. Start z Paktem z Anubisem i Czaszką. Nagrody +50%, ale czynsz rośnie o 25% szybciej.'},
+ jungle:{n:'Gaj Druidów',art:'clover',cost:60,pool:['seed','seed','clover','cherry','cherry','cherry','coin'],d:'Panteon celtycki. Ziarna, Koniczyna i Jabłka. Wzrost i sąsiedztwo.'},
+ boom:{n:'Grom Peruna',art:'bomb',cost:100,pool:['bomb','bomb','key','key','chest','chest','coin'],d:'Panteon słowiański. Pioruny, Klucze i Puszki. Niszczenie i grom.'},
+ asgard:{n:'Asgard',art:'magnet',cost:120,pool:['cherry','cherry','magnet','coin','coin','stone','stone'],d:'Panteon nordycki. Jabłka Idunn, Pierścień Draupnir i milczące runy. Złoto rośnie z monet.'}
 };
 const META=[
- {id:'dno',n:'Podwójne Dno',art:'gambler',max:3,cost:[20,50,100],d:'Start z +1 / +2 / +3 przerzutami.'},
- {id:'serce',n:'Złote Serce',art:'phoenix',max:1,cost:[80],d:'Pierwszy niespłacony czynsz w runie zostaje darowany.'},
- {id:'oko',n:'Oko Hazardzisty',art:'eye',max:3,cost:[30,70,140],d:'+5% / 10% / 15% szansy na rzadkie i epickie symbole.'},
- {id:'napiwek',n:'Napiwek dla Diabła',art:'coin',max:3,cost:[15,35,70],d:'+10 / 20 / 30 złota na start runu.'}
+ {id:'dno',n:'Dar Hermesa',art:'gambler',max:3,cost:[20,50,100],d:'Start z +1 / +2 / +3 przerzutami.'},
+ {id:'serce',n:'Serce Izydy',art:'phoenix',max:1,cost:[80],d:'Pierwszy niespłacony czynsz w runie zostaje darowany.'},
+ {id:'oko',n:'Oko Odyna',art:'eye',max:3,cost:[30,70,140],d:'+5% / 10% / 15% szansy na rzadkie i epickie symbole.'},
+ {id:'napiwek',n:'Obol dla Charona',art:'coin',max:3,cost:[15,35,70],d:'+10 / 20 / 30 złota na start runu.'}
 ];
 
 /* ======================= DRZEWKO (42 węzły) ======================= */
 const BR={greed:{x:150,c:'#f7c948',n:'CHCIWOŚĆ'},chaos:{x:420,c:'#d81b3a',n:'CHAOS'},syn:{x:690,c:'#39ff14',n:'SYNERGIA'},fate:{x:960,c:'#ff4fd8',n:'PRZEZNACZENIE'},core:{x:555,c:'#ecdfcf'}};
 const BRANCH_NODES={
- greed:['g',[['coin','Lepszy Kruszec','Moneta +1 złota.'],['dcoin','Złoty Deszcz','Wszystkie monety (zwykła, Podwójna, Złota) +1.'],['mirror','Szczęśliwa Ręka','8% szansy, że symbol trafi jako ZŁOTY wariant (wartość x2).'],['chest','Skarbiec','Otwarta Skrzynia daje +20 zamiast +15.'],['tooth','Złota Gorączka','+12% szansy na złote warianty.'],['diamond','Diamentowy Szlif','Diamenty +2 złota.'],['ring','Lichwa','Po każdym spinie 5% odsetek od posiadanego złota (maks. 25).'],['idol','Podatki','Monety +1 złota za każdy spłacony czynsz (maks. +5).'],['crown','Królewska Danina','Symbole epickie +5 złota.'],['king','Dotyk Midasa','Złote warianty x3 zamiast x2. Limit mnożnika na polu rośnie z x10 do x25.']]],
+ greed:['g',[['coin','Srebro Lauriom','Obol +1 złota.'],['dcoin','Złoty Deszcz','Wszystkie monety (Obol, Skarabeusz, Złoto Midasa) +1.'],['mirror','Szczęśliwa Ręka','8% szansy, że symbol trafi jako ZŁOTY wariant (wartość x2).'],['chest','Skarbiec','Otwarta Puszka Pandory daje +20 zamiast +15.'],['tooth','Złota Gorączka','+12% szansy na złote warianty.'],['diamond','Szlif Brisingamen','Brisingamen +2 złota.'],['ring','Lichwa','Po każdym spinie 5% odsetek od posiadanego złota (maks. 25).'],['idol','Danina Miast','Monety +1 złota za każdy spłacony czynsz (maks. +5).'],['crown','Królewska Danina','Symbole epickie +5 złota.'],['phil','Dotyk Midasa','Złote warianty x3 zamiast x2. Limit mnożnika na polu rośnie z x10 do x25.']]],
  chaos:['c',[['watch','Nadgodziny','+1 spin w każdej rundzie czynszu (także w obecnej).'],['gambler','Drugi Los','+2 przerzuty teraz i +1 po każdym spłaconym czynszu.'],['lock','Blokada Bębna','Zablokuj 1 kolumnę – zostaje w miejscu na kolejny spin. 1 ładunek na rundę.'],['horn','Elastyczny Spis','Wybierasz z 4 symboli zamiast 3.'],['ice','Zamrażarka','W ofercie możesz zamrozić 1 symbol – wróci w następnej ofercie.'],['shoe','Szczęśliwy Traf','Rzadkie i epickie symbole częściej pojawiają się w ofertach.'],['master','Kłódka Mistrza','+1 ładunek blokady bębna na rundę.'],['stone','Wyprzedaż','Pominięcie oferty daje 2 przerzuty zamiast 1.'],['bomb','Turbina','+1 spin w każdej rundzie czynszu.'],['hole','Wir Chaosu','+1 spin na rundę. Każdy przerzut ma 33% szansy, że nic nie kosztuje.']]],
- syn:['s',[['cherry','Katalizator','Premie za sąsiedztwo (Wiśnia, Słonecznik, monety) liczą się podwójnie.'],['clover','Czterolistna','Koniczyna mnoży sąsiadów x3 zamiast x2.'],['sunflower','Alchemia','Słoneczniki dają x2 złota.'],['magnet','Magnetyzm','Klucz, Pies, Wampir, Złodziej i Czarna Dziura sięgają 2 pola dalej.'],['skull','Cmentarzysko','Czaszki +1 złota za każdą Kość zniszczoną w tym runie.'],['paw','Reakcja Łańcuchowa','Koniczyna i Pakt z Diabłem działają na odległość 2 pól.'],['pact','Krwawy Rytuał','Pakty z Diabłem dają +5 złota zamiast -6.'],['seed','Hodowla','Ziarna wyrastają po 2 spinach. Słoneczniki +2 złota.'],['bone','Krąg Ofiarny','Każdy zniszczony symbol daje +3 złota.'],['phil','Transmutacja','Po każdym spinie jedna Moneta z planszy zmienia się na stałe w Diament.']]],
- fate:['f',[['contract','Przeczucie','Relikt po każdym spłaconym czynszu, a nie co drugim.'],['emerald','Przełom','W nagrodach pojawiają się rzadkie relikty.'],['eye','Hazard Kontrolowany','Widzisz górny rząd następnego spinu (WRÓŻBA).'],['cup','Piąty Slot','+1 slot na relikt (5).'],['piggy','Krew za Złoto','Bez żetonów możesz kupić przerzut za 5 × runda złota.'],['skullo','Kolekcjoner','Każdy posiadany relikt daje +2 złota po spinie.'],['cat','Wróżka','Losowe wydarzenia zdarzają się 2x częściej.'],['horn','Szósty Slot','+1 slot na relikt (6).'],['phoenix','Żniwiarz Żetonów','+25% Żetonów Krwi na koniec runu.'],['gphoenix','Ostatnie Tchnienie','Raz na run: gdy nie stać Cię na czynsz, dostajesz 3 dodatkowe spiny.']]]
+ syn:['s',[['cherry','Katalizator','Premie za sąsiedztwo (Jabłka Idunn, Słoneczniki, monety) liczą się podwójnie.'],['clover','Czterolistna','Koniczyna Druidów mnoży sąsiadów x3 zamiast x2.'],['sunflower','Łaska Dażboga','Słoneczniki Dażboga dają x2 złota.'],['dog','Długie Cienie','Klucz Hadesu, Cerber, Strzyga, Loki i Fenrir sięgają 2 pola dalej.'],['skull','Cmentarzysko','Czaszki Marzanny +1 złota za każdą Kość Ofiarną zniszczoną w tym runie.'],['paw','Reakcja Łańcuchowa','Koniczyna Druidów i Pakt z Anubisem działają na odległość 2 pól.'],['pact','Krwawy Rytuał','Pakty z Anubisem dają +5 złota zamiast -6.'],['seed','Hodowla','Ziarna Demeter wyrastają po 2 spinach. Słoneczniki +2 złota.'],['bone','Krąg Ofiarny','Każdy zniszczony symbol daje +3 złota.'],['phil','Transmutacja','Po każdym spinie jeden Obol z planszy zmienia się na stałe w Brisingamen.']]],
+ fate:['f',[['contract','Przeczucie','Relikt po każdym spłaconym czynszu, a nie co drugim.'],['emerald','Przełom','W nagrodach pojawiają się rzadkie relikty.'],['eye','Wyrocznia Delficka','Widzisz górny rząd następnego spinu (WRÓŻBA).'],['cup','Piąty Slot','+1 slot na relikt (5).'],['piggy','Krew za Złoto','Bez żetonów możesz kupić przerzut za 5 × runda złota.'],['skullo','Kolekcjoner','Każdy posiadany relikt daje +2 złota po spinie.'],['cat','Wróżka','Losowe wydarzenia zdarzają się 2x częściej.'],['horn','Szósty Slot','+1 slot na relikt (6).'],['phoenix','Żniwiarz Żetonów','+25% Żetonów Krwi na koniec runu.'],['gphoenix','Ostatnie Tchnienie','Raz na run: gdy nie stać Cię na czynsz, dostajesz 3 dodatkowe spiny.']]]
 };
-const TREE=[{id:'root',br:'core',a:'seven',n:'Serce Automatu',d:'+1 żeton przerzutu. Otwiera cztery ścieżki.',c:1,req:[],x:555,y:55}];
+const TREE=[{id:'root',br:'core',a:'eye',n:'Serce Panteonu',d:'+1 żeton przerzutu. Otwiera cztery ścieżki.',c:1,req:[],x:555,y:55}];
 {const COST=[1,1,1,2,2,2,2,3,3,4],ROWS=[175,290,290,400,400,510,510,620,620,740],DX=[0,-62,62,-62,62,-62,62,-62,62,0];
  const REQ=[['root'],[0],[0],[1],[2],[3],[4],[5],[6],[7,8]];
  for(const br in BRANCH_NODES){const [p,list]=BRANCH_NODES[br];list.forEach((nd,k)=>{TREE.push({id:p+(k+1),br,a:nd[0],n:nd[1],d:nd[2],c:COST[k],x:BR[br].x+DX[k],y:ROWS[k],req:REQ[k].map(q=>q==='root'?'root':p+(q+1))})})}}
-TREE.push({id:'jack',br:'core',a:'seven',n:'Wielki Jackpot',d:'Wymaga 2 z 4 zwieńczeń. Każdy symbol dający złoto +2.',c:5,req:['g10','c10','s10','f10'],need:2,x:555,y:880});
+TREE.push({id:'jack',br:'core',a:'hole',n:'Ragnarök',d:'Wymaga 2 z 4 zwieńczeń. Zmierzch bogów: każdy symbol dający złoto +2.',c:5,req:['g10','c10','s10','f10'],need:2,x:555,y:880});
 const TBY=Object.fromEntries(TREE.map(t=>[t.id,t]));
 
 /* ======================= STAN I ZAPIS ======================= */
@@ -664,11 +667,11 @@ function evaluate(){
  g.forEach((x,i)=>{if(x)val[i]=baseVal(x,i)});
  // 1. liczniki: bomby, ziarna, skarbonki
  g.forEach((x,i)=>{if(!x)return;
-  if(x.type==='bomb'){x.counter++;val[i]=0;if(x.counter>=bombTime()){val[i]=25;notes[i].push('BUM!');dead.add(i);blocks.add(i);bombs.push(i)}}
+  if(x.type==='bomb'){x.counter++;val[i]=0;if(x.counter>=bombTime()){val[i]=25;notes[i].push('GROM!');dead.add(i);blocks.add(i);bombs.push(i)}}
   if(x.type==='seed'){x.counter++;if(x.counter>=growTime())addTrans(i,'sunflower','WYRASTA!')}
-  if(x.type==='piggy'){x.counter+=2;if(x.counter>=20){val[i]=40;notes[i].push('PĘKA!');dead.add(i)}}
+  if(x.type==='piggy'){x.counter+=2;if(x.counter>=20){val[i]=40;notes[i].push('PRZELEWA SIĘ!');dead.add(i)}}
  });
- bombs.forEach(b=>nb(b,1).forEach(j=>kill(b,j,'WYBUCH!')));
+ bombs.forEach(b=>nb(b,1).forEach(j=>kill(b,j,'PORAŻONY!')));
  // 2. klucze otwierają skrzynie
  g.forEach((x,i)=>{if(!alive(i)||x.type!=='key')return;for(const j of nb(i,iR))if(alive(j)&&ty(j)==='chest'){const ov=chestOpen();kill(i,j,'OTWARTA!');val[i]+=ov;dead.add(i);break}});
  // 3. czaszki miażdżą monety
@@ -691,7 +694,7 @@ function evaluate(){
   if(t==='magnet'&&coins.length){val[i]+=coins.length;asrc[i].push(...coins);syn++}
   if(SYM[t].t.includes('coin')&&rel('rmagnet')){const n=nb(i,1).filter(j=>coins.includes(j));if(n.length){val[i]+=n.length*ab;asrc[i].push(...n)}}
   if(t==='skull'&&rel('skullo')&&empties){val[i]+=empties;notes[i].push('PUSTKA +'+empties)}
-  if(t==='gambler'){const lo=rel('cat')?1:-5;val[i]=lo+Math.floor(Math.random()*(21-lo));notes[i].push('RZUT!')}
+  if(t==='gambler'){const lo=rel('cat')?1:-5;val[i]=lo+Math.floor(Math.random()*(21-lo));notes[i].push('KOŁO!')}
   if(t==='idol'){const d=nb(i,1).filter(j=>alive(j)&&ty(j)==='diamond');if(d.length){mult[i]*=2;msrc[i].push(d[0]);syn++}}
   if(t==='crown'&&i<5){mult[i]*=2;notes[i].push('NA SZCZYCIE!')}
   if((t==='pact'||t==='doll')&&rel('contract')&&val[i]<0&&nb(i,1).some(j=>alive(j)&&ty(j)==='skull')){val[i]=0;notes[i].push('CYROGRAF')}
@@ -699,7 +702,7 @@ function evaluate(){
  const barmen=[...Array(N).keys()].filter(i=>alive(i)&&ty(i)==='bartender');
  if(barmen.length)g.forEach((x,i)=>{if(alive(i)&&SYM[x.type].t.includes('fruit')){val[i]+=barmen.length;asrc[i].push(...barmen);syn++}});
  const sevens=[...Array(N).keys()].filter(i=>alive(i)&&ty(i)==='seven');
- if(sevens.length>=3){sevens.forEach(i=>{mult[i]*=3;notes[i].push('777!')});syn+=2}
+ if(sevens.length>=3){sevens.forEach(i=>{mult[i]*=3;notes[i].push('OKO x3!')});syn+=2}
  const kings=[...Array(N).keys()].filter(i=>alive(i)&&ty(i)==='king');
  if(kings.length)sevens.forEach(i=>{mult[i]*=Math.pow(2,kings.length);msrc[i].push(...kings);syn++});
  // 9. transformacje (skutek po podliczeniu)
@@ -736,13 +739,13 @@ async function animateReels(){
 }
 async function animateScore(res){
  let total=0,step=0;const fmt=m=>Number.isInteger(m)?m:m.toFixed(1).replace('.',',');
- if(res.bombs.length){res.bombs.forEach(b=>{cells[b].classList.add('act');popup(b,'BUM!','loss big')});SFX.boom();shake(true);flash('#ff6a00');await W(450);res.bombs.forEach(b=>cells[b].classList.remove('act'))}
+ if(res.bombs.length){res.bombs.forEach(b=>{cells[b].classList.add('act');popup(b,'GROM!','loss big')});SFX.boom();shake(true);flash('#fff6a0');await W(450);res.bombs.forEach(b=>cells[b].classList.remove('act'))}
  for(const k of res.kills){
   cells[k.by].classList.add('act');link(k.by,k.v,'#ff3a55');popup(k.v,k.txt,'bad');
   /ZJEDZ|WYSS|POCHŁ/.test(k.txt)?SFX.eat():SFX.crush();
   cells[k.v].classList.add('dead');await W(300);cells[k.by].classList.remove('act');clearLinks();
  }
- for(let c=0;c<5;c++)for(let r=0;r<3;r++){const i=r*5+c;const v=res.fin[i];const nts=res.notes[i].filter(n=>n!=='BUM!');
+ for(let c=0;c<5;c++)for(let r=0;r<3;r++){const i=r*5+c;const v=res.fin[i];const nts=res.notes[i].filter(n=>n!=='GROM!');
   if(!v&&!nts.length)continue;
   const cell=cells[i];cell.classList.add('act');
   res.msrc[i].forEach(s=>link(s,i,'#f7c948'));res.asrc[i].slice(0,8).forEach(s=>link(s,i,'#39ff14'));
@@ -863,11 +866,11 @@ async function doRent(){
   S.rent=rentFor(S.round);S.spinsLeft=spinsFor(S.round);S.lockCharges=locksPerRound();
   SFX.rent();flash('#39ff14');renderAll();
   const relicNow=has('f1')||S.rentsPaid%2===0;if(relicNow)S.queue.splice(1,0,'relic');
-  await modal('CZYNSZ<br>ZAPŁACONY',`<p>Oddajesz <span class="gld">${paid}</span> złota. Właściciel uśmiecha się zbyt szeroko.</p><div class="big">+2 PU</div><p>Runda <b>${S.round}</b>: czynsz <span class="red">${S.rent}</span> w <span class="grn">${S.spinsLeft}</span> spinach.</p>${has('c2')?'<p class="cy">Drugi Los: +1 przerzut.</p>':''}${relicNow?'<p class="red">Coś czeka na ciebie w ciemności... RELIKT.</p>':''}`,[['DALEJ','pri',1]]);
+  await modal('CZYNSZ<br>ZAPŁACONY',`<p>Składasz <span class="gld">${paid}</span> złota na ołtarzu. Bogowie są syci... na razie.</p><div class="big">+2 PU</div><p>Runda <b>${S.round}</b>: czynsz <span class="red">${S.rent}</span> w <span class="grn">${S.spinsLeft}</span> spinach.</p>${has('c2')?'<p class="cy">Drugi Los: +1 przerzut.</p>':''}${relicNow?'<p class="red">Coś czeka na ciebie w ciemności... RELIKT.</p>':''}`,[['DALEJ','pri',1]]);
  }else if(S.heart&&!S.heartUsed){
   const missing=S.rent-S.gold;
   S.heartUsed=true;S.round++;S.rent=rentFor(S.round);S.spinsLeft=spinsFor(S.round);S.lockCharges=locksPerRound();SFX.relic();flash('#ff4fd8');renderAll();
-  await modal('ZŁOTE SERCE',`<div class="logo">${pix('phoenix')}</div><p>Brakowało <span class="red">${missing}</span> złota... ale Złote Serce bije za ciebie.</p><p>Czynsz <span class="grn">darowany</span>. Runda <b>${S.round}</b>: <span class="red">${S.rent}</span> w ${S.spinsLeft} spinach.</p>`,[['DZIĘKUJĘ','pri',1]]);
+  await modal('SERCE IZYDY',`<div class="logo">${pix('phoenix')}</div><p>Brakowało <span class="red">${missing}</span> złota... ale Izyda wstawia się za tobą.</p><p>Czynsz <span class="grn">darowany</span>. Runda <b>${S.round}</b>: <span class="red">${S.rent}</span> w ${S.spinsLeft} spinach.</p>`,[['DZIĘKUJĘ','pri',1]]);
  }else if(has('f10')&&!S.breathUsed){
   S.breathUsed=true;S.spinsLeft=3;SFX.curse();hud();
   await modal('OSTATNIE<br>TCHNIENIE',`<p>Brakuje <span class="red">${S.rent-S.gold}</span> złota.</p><p>Automat chrypi i wypluwa <span class="grn">3 dodatkowe spiny</span>. Tylko raz.</p>`,[['KRĘĆ','pri',1]]);
@@ -887,11 +890,11 @@ async function doRelicOffer(text){
 }
 async function doEvent(){
  const k=Math.floor(Math.random()*4),r=S.round;
- if(k===0){await modal('NIEZNAJOMY<br>W KAPTURZE',`<div class="logo">${pix('thief')}</div><p>„Mam coś, co do ciebie należy. Zawsze należało.”</p>`,[['POKAŻ','pri',1]]);await doRelicOffer('Nieznajomy rozwija zakrwawioną szmatę.')}
- if(k===1){const gold=10*r;S.gold+=gold;SFX.big();hud();await modal('ZGUBIONA<br>SAKWA',`<div class="logo">${pix('dcoin')}</div><p>Pod automatem leży sakiewka.</p><div class="big">+${gold} ZŁ</div>`,[['ZABIERZ','gld',1]])}
- if(k===2){const v=await modal('KRWAWA<br>OFIARA',`<div class="logo">${pix('pact')}</div><p>Ołtarz szepcze: oddaj losowy symbol z puli, a dostaniesz <span class="cy">+1 PU</span>.</p>`,[['ODMÓW','',0],['POŚWIĘĆ','pri',1,S.pool.length<2]]);
+ if(k===0){await modal('WĘDROWIEC',`<div class="logo">${pix('eye')}</div><p>Jednooki starzec w szerokim kapeluszu: „Mam coś, co do ciebie należy. Zawsze należało.”</p>`,[['POKAŻ','pri',1]]);await doRelicOffer('Odyn rozwija zakrwawioną szmatę.')}
+ if(k===1){const gold=10*r;S.gold+=gold;SFX.big();hud();await modal('DAR<br>HERMESA',`<div class="logo">${pix('ring')}</div><p>Posłaniec bogów upuszcza sakiewkę i znika.</p><div class="big">+${gold} ZŁ</div>`,[['ZABIERZ','gld',1]])}
+ if(k===2){const v=await modal('OŁTARZ<br>OFIARNY',`<div class="logo">${pix('bone')}</div><p>Bogowie szepczą: oddaj losowy symbol z puli, a dostaniesz <span class="cy">+1 PU</span>.</p>`,[['ODMÓW','',0],['POŚWIĘĆ','pri',1,S.pool.length<2]]);
   if(v&&S.pool.length>1){const inst=pickR(S.pool);S.pool=S.pool.filter(p=>p!==inst);S.grid=S.grid.map(g=>g===inst?null:g);S.sp++;SFX.curse();renderAll();toast(SYM[inst.type].n+' POŚWIĘCONY<br>+1 PU','#d81b3a')}}
- if(k===3){const bet=Math.min(S.gold,10*r);const v=await modal('SZULER',`<div class="logo">${pix('gambler')}</div><p>„Rzut kością. Stawiasz <span class="gld">${bet}</span> złota, wygrywasz podwójnie.”</p><p style="color:var(--mut)">Szansa 50%.</p>`,[['ODMÓW','',0],['GRAMY','pri',1,bet<=0]]);
+ if(k===3){const bet=Math.min(S.gold,10*r);const v=await modal('KOŁO<br>FORTUNY',`<div class="logo">${pix('gambler')}</div><p>Fortuna kręci kołem: „Stawiasz <span class="gld">${bet}</span> złota, wygrywasz podwójnie.”</p><p style="color:var(--mut)">Szansa 50%.</p>`,[['ODMÓW','',0],['GRAMY','pri',1,bet<=0]]);
   if(v){const win=Math.random()<.5;S.gold+=win?bet:-bet;win?SFX.big():SFX.loss();hud();await modal(win?'WYGRANA':'PRZEGRANA',`<div class="big" style="color:${win?'#39ff14':'#d81b3a'}">${win?'+':'-'}${bet} ZŁ</div>`,[['DALEJ','',1]])}}
 }
 function tokensFor(){const a=S.round*5,b=Math.floor(S.earned/100),c=S.skills.size*2,d=S.rentsPaid*2,e=Math.floor(S.combos/3);const t=a+b+c+d+e;const bonus=has('f9')?Math.round(t*.25):0;return {a,b,c,d,e,bonus,t:t+bonus}}
@@ -900,7 +903,7 @@ async function endRun(){
  meta.tokens+=T.t;meta.totalTokens+=T.t;meta.runs++;meta.bestRound=Math.max(meta.bestRound,round);meta.bestSpin=Math.max(meta.bestSpin,S.bestSpin);saveMeta();
  SFX.fail();shake(true);flash('#d81b3a');
  const st={earned:S.earned,spins:S.totalSpins,best:S.bestSpin,skills:S.skills.size,relics:S.relics.length};
- S=null;save();renderAll();setInfo('Eksmisja. Automat czeka na kolejnego frajera.');
+ S=null;save();renderAll();setInfo('Eksmisja. Bogowie czekają na kolejnego śmiałka.');
  const v=await modal('<span style="color:#d81b3a">EKSMISJA</span>',`<div class="logo">${pix('skull')}${pix('eye')}${pix('skull')}</div><p>Zabrakło <span class="red">${missing}</span> złota. Runda <span class="gld">${round}</span>.</p>
  <table><tr><td>Osiągnięta runda × 5</td><td>${T.a}</td></tr><tr><td>Złoto ${st.earned} / 100</td><td>${T.b}</td></tr><tr><td>Umiejętności ${st.skills} × 2</td><td>${T.c}</td></tr><tr><td>Pokonane progi × 2</td><td>${T.d}</td></tr><tr><td>Combosy / 3</td><td>${T.e}</td></tr>${T.bonus?`<tr><td>Żniwiarz Żetonów +25%</td><td>${T.bonus}</td></tr>`:''}</table>
  <div class="big" style="color:#d81b3a">+${T.t} ŻETONÓW KRWI</div><p style="color:var(--mut)">Najlepszy spin: +${st.best} · spiny: ${st.spins} · relikty: ${st.relics}</p>`,[['KASYNO','',1],['NOWA GRA','pri',2]]);
@@ -950,7 +953,7 @@ function renderPool(){
  const cnt={};S.pool.forEach(p=>cnt[p.type]=(cnt[p.type]||0)+1);
  const types=Object.keys(SYM).filter(t=>cnt[t]).sort((a,b)=>'CURE'.indexOf(SYM[b].r)-'CURE'.indexOf(SYM[a].r));
  let h=`<div class="sub">Dotknij symbolu, by zobaczyć szczegóły. Na planszę trafia maks. 15.</div><div class="tiles">${types.map(t=>`<button class="tile r-${SYM[t].r}" data-t="${t}" aria-label="${SYM[t].n}">${pix(t)}<span class="ct">x${cnt[t]}</span></button>`).join('')}</div>`;
- h+=`<div class="sect">RELIKTY ${S.relics.length}/${relicSlots()}</div>`+(S.relics.length?S.relics.map(id=>`<button class="rrow${RELICS[id].rare?' rare':''}" data-r="${id}">${pix(id)}<div><div class="nm">${RELICS[id].n}</div><div class="ds">${RELICS[id].d}</div></div></button>`).join(''):'<div class="sub">Brak. Relikty zdobywasz za co drugi czynsz i w wydarzeniach.</div>');
+ h+=`<div class="sect">RELIKTY ${S.relics.length}/${relicSlots()}</div>`+(S.relics.length?S.relics.map(id=>`<button class="rrow${RELICS[id].rare?' rare':''}" data-r="${id}">${pix(id)}<div><div class="nm">${RELICS[id].n}</div><div class="ds">${RELICS[id].d}</div></div></button>`).join(''):'<div class="sub">Brak. Relikty bogów zdobywasz za co drugi czynsz i w wydarzeniach.</div>');
  h+=`<div class="sect">STATYSTYKI RUNU</div><div class="kv"><span>Maszyna</span><span>${MACH[S.machine].n}</span><span>Spiny</span><span>${S.totalSpins}</span><span>Zarobione złoto</span><span>${S.earned}</span><span>Najlepszy spin</span><span>+${S.bestSpin}</span><span>Combosy</span><span>${S.combos}</span><span>Umiejętności</span><span>${S.skills.size}/${TREE.length}</span><span>Limit mnożnika</span><span>x${multCap()}</span><span>Szansa na złoty</span><span>${Math.round(goldenChance()*100)}%</span></div>`;
  B.innerHTML=h;
  B.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>inspectType(b.dataset.t)));
@@ -985,7 +988,7 @@ function renderCasino(){
  h+=`<div class="sect">ULEPSZENIA STAŁE</div>`;
  META.forEach(u=>{const lv=meta.up[u.id],maxed=lv>=u.max,cost=maxed?0:u.cost[lv];
   h+=`<div class="up">${pix(u.art)}<div><div class="nm">${u.n}</div><div class="ds">${u.d}</div><div class="pips">${[...Array(u.max)].map((_,k)=>`<i class="${k<lv?'on':''}"></i>`).join('')}</div></div><button class="btn ${maxed?'':'pri'}" data-u="${u.id}" ${maxed||meta.tokens<cost?'disabled':''}>${maxed?'MAKS.':cost+' ŻK'}</button></div>`});
- h+=`<div class="sect">MASZYNY STARTOWE</div>`;
+ h+=`<div class="sect">PANTEONY (MASZYNY)</div>`;
  Object.entries(MACH).forEach(([id,m])=>{const own=meta.machines.includes(id);
   h+=`<div class="up">${pix(m.art)}<div><div class="nm">${m.n}</div><div class="ds">${m.d}</div></div><button class="btn ${own?'':'gld'}" data-m="${id}" ${own||meta.tokens<m.cost?'disabled':''}>${own?'MASZ':m.cost+' ŻK'}</button></div>`});
  h+=`<div class="sect">KRONIKA</div><div class="kv"><span>Rozegrane runy</span><span>${meta.runs}</span><span>Najwyższa runda</span><span>${meta.bestRound}</span><span>Najlepszy spin</span><span>+${meta.bestSpin}</span><span>Zdobyte żetony</span><span>${meta.totalTokens}</span></div>`;
@@ -1012,7 +1015,7 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&S&&S.phase==='idle'
 
 /* ======================= MENU I START RUNU ======================= */
 function openMenu(){
- $('menuArt').innerHTML=pix('coin')+pix('seven')+pix('skull');
+ $('menuArt').innerHTML=pix('crown')+pix('seven')+pix('hole');
  $('mContinue').style.display=S?'block':'none';
  $('mContinue').innerHTML=S?`KONTYNUUJ<br><span style="font-size:8px">${MACH[S.machine].n} · runda ${S.round}</span>`:'KONTYNUUJ';
  $('menuStats').innerHTML=`Żetony Krwi: <b>${meta.tokens}</b><br>Najwyższa runda: <b>${meta.bestRound}</b> · runy: <b>${meta.runs}</b>`;
@@ -1028,8 +1031,8 @@ $('mCasino').addEventListener('click',()=>{ac();SFX.click();closeMenu();showView
 $('mSound').addEventListener('click',()=>{meta.muted=!meta.muted;saveMeta();ac();SFX.click();$('mSound').textContent='DŹWIĘK: '+(meta.muted?'WYŁ.':'WŁ.')});
 async function chooseMachine(){
  closeMenu();
- const body=Object.entries(MACH).map(([id,m])=>{const own=meta.machines.includes(id);return `<button class="mach${own?'':' lock'}" ${own?`data-pick="${id}"`:''}>${pix(m.art)}<div><div class="nm">${m.n}</div><div class="ds">${own?m.d:`Zablokowana – ${m.cost} Żetonów Krwi w Czarnym Kasynie.`}</div></div></button>`}).join('');
- const id=await modal('WYBIERZ MASZYNĘ',`<p style="color:var(--mut)">Każda maszyna zmienia styl gry.</p>${body}`,[['WRÓĆ','',null]]);
+ const body=Object.entries(MACH).map(([id,m])=>{const own=meta.machines.includes(id);return `<button class="mach${own?'':' lock'}" ${own?`data-pick="${id}"`:''}>${pix(m.art)}<div><div class="nm">${m.n}</div><div class="ds">${own?m.d:`Zamknięty – ${m.cost} Żetonów Krwi w Czarnym Kasynie.`}</div></div></button>`}).join('');
+ const id=await modal('WYBIERZ PANTEON',`<p style="color:var(--mut)">Każdy panteon to inna maszyna i inny styl gry.</p>${body}`,[['WRÓĆ','',null]]);
  if(!id){if(S)showView('game');else openMenu();return}
  startRun(id);
 }
