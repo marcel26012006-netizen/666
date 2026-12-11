@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Czynsz Krwi</title>
 <meta name="claude:search" content="Czynsz Krwi to mobilna gra roguelike typu slot-builder w stylu pixel art: kręcisz automatem 5x3, a symbole punktują przez sąsiedztwo i synergie. Po każdym spinie wybierasz nowy symbol do puli, spłacasz rosnący czynsz i rozwijasz drzewko umiejętności z trzema ścieżkami. Ciemny klimat retro CRT z czerwienią, złotem i neonową zielenią, dźwięki syntezatora 8-bit.">
+<meta name="theme-color" content="#07050a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Czynsz Krwi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -296,8 +304,20 @@ function newGame(){
  S={gold:0,round:1,rent:rentFor(1),spinsLeft:baseSpinsFor(1),pool:[mk('coin'),mk('coin'),mk('coin'),mk('cherry'),mk('key'),mk('chest')],
   grid:Array(15).fill(null),blocked:new Set(),rubble:new Set(),sp:2,skills:new Set(),rerolls:1,lockCharges:0,lockedCol:-1,
   secondUsed:false,phase:'idle',totalSpins:0,earned:0,bestSpin:0};
- renderGrid();renderLocks();hud();
+ renderGrid();renderLocks();hud();save();
  setInfo('Nowa gra. Masz <b>2 PU</b> – zajrzyj do drzewka. Spłać <b>30</b> złota w 5 spinach.');
+}
+/* ================= ZAPIS GRY ================= */
+const SAVE_KEY='ck_save_v1';
+function save(){
+ try{if(!S||S.phase==='over'){localStorage.removeItem(SAVE_KEY);return}
+  localStorage.setItem(SAVE_KEY,JSON.stringify({...S,phase:'idle',lockedCol:-1,lockCharges:S.lockCharges+(S.lockedCol>=0?1:0),skills:[...S.skills],blocked:[...S.blocked],rubble:[...S.rubble],grid:S.grid.map(g=>g?S.pool.indexOf(g):-1)}))}catch(e){}
+}
+function load(){
+ try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d||!Array.isArray(d.pool))return false;
+  d.skills=new Set(d.skills);d.blocked=new Set(d.blocked);d.rubble=new Set(d.rubble);d.grid=d.grid.map(k=>k>=0?d.pool[k]||null:null);
+  d.lockedCol=-1;d.phase='idle';
+  S=d;uid=Math.max(0,...S.pool.map(p=>p.id||0));renderGrid();renderLocks();hud();return true}catch(e){return false}
 }
 const goldenChance=()=>(has('g2')?.08:0)+(has('g4')?.12:0)+(has('g6')?.05:0);
 const spinsFor=r=>baseSpinsFor(r)+(has('c1')?1:0)+(has('c6')?1:0);
@@ -494,10 +514,14 @@ async function spin(){
  if(total>=40){SFX.big();shake(true);toast('WIELKA WYGRANA!<br>+'+total,'#f7c948')}else if(total>=20)shake(false);
  setInfo(`Wygrana: <b>+${total}</b>${interest?` (w tym odsetki +${interest})`:''}${res.dead.size?` · zniszczono: <span class="bad">${res.dead.size}</span>`:''}${S.blocked.size?' · <span class="bad">pole zablokowane</span>':''}`);
  await sleep(400);
+ S.phase='choice';S.pendingChoice=true;save();hud();
+ await afterSpin();
+}
+async function afterSpin(){
  S.phase='choice';hud();
- await showChoice();
+ if(S.pendingChoice){await showChoice();S.pendingChoice=false}
  if(S.spinsLeft<=0)await rentCheck();
- if(S.phase!=='over'){S.phase='idle';hud();renderLocks()}
+ if(S.phase!=='over'){S.phase='idle';hud();renderLocks();save()}
 }
 
 /* ================= WYBÓR SYMBOLU ================= */
@@ -580,7 +604,7 @@ function buy(t){
  if(t.id==='c3')S.lockCharges+=1;
  if(t.id==='c6'){S.spinsLeft+=1;S.lockCharges+=2}
  toast(t.n.toUpperCase()+'<br>ODBLOKOWANE',PCOL[t.p]);
- renderTree();hud();renderLocks();
+ renderTree();hud();renderLocks();save();
 }
 $('bTree').addEventListener('click',()=>{ac();if(S.phase==='spin'||S.phase==='choice')return;SFX.click();renderTree();$('treeOv').classList.add('on');
  const sc=$('treeScroll');requestAnimationFrame(()=>{sc.scrollLeft=(760-sc.clientWidth)/2})});
@@ -603,9 +627,46 @@ $('bPoolClose').addEventListener('click',()=>{SFX.click();$('poolOv').classList.
 $('spin').addEventListener('click',spin);
 $('mute').addEventListener('click',()=>{muted=!muted;$('mute').textContent=muted?'♪ OFF':'♪ ON'});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&S.phase==='idle'&&!document.querySelector('.ov.on')){e.preventDefault();spin()}});
-newGame();
+/* ================= AKTUALIZACJE (PWA) ================= */
+const BUILD='__BUILD__';
+let updateReady=false;
+function checkUpdate(){
+ if(!updateReady||!S||S.phase!=='idle'||document.querySelector('.ov.on'))return;
+ save();try{sessionStorage.setItem('ck_updated','1')}catch(e){}location.reload();
+}
+try{
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController){updateReady=true;checkUpdate()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+   const ping=()=>reg.update().catch(()=>{});
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()});
+   setInterval(ping,15*60*1000);
+  }).catch(()=>{});
+  setInterval(checkUpdate,2000);
+ }
+}catch(e){}
+
+const resumed=load();
+if(!resumed)newGame();
+let justUpdated=false;try{justUpdated=sessionStorage.getItem('ck_updated')==='1';sessionStorage.removeItem('ck_updated')}catch(e){}
+async function resumeFlow(){
+ if(S.pendingChoice||S.spinsLeft<=0){await afterSpin()}
+}
 (async()=>{
+ if(justUpdated&&resumed){
+  $('mute').style.display='block';toast('ZAKTUALIZOWANO<br>gra wczytana','#39ff14');
+  setInfo(`Nowa wersja gry. Twoja rozgrywka trwa dalej: runda <b>${S.round}</b>.`);
+  await resumeFlow();return;
+ }
+ if(resumed){
+  const c=await modal('CZYNSZ <span style="color:#d81b3a">KRWI</span>',`<div class="logo">${pix('coin')}${pix('seven')}${pix('skull')}</div><p>Znaleziono zapisaną grę.</p><div class="big">RUNDA ${S.round}</div><p>Złoto: <span class="gld">${S.gold}</span> · czynsz <span class="red">${S.rent}</span> · spiny <span class="grn">${S.spinsLeft}</span></p>`,[['NOWA GRA','',0],['KONTYNUUJ','pri',1]]);
+  $('mute').style.display='block';SFX.pick();
+  if(c)await resumeFlow();else newGame();
+  return;
+ }
  await modal('CZYNSZ <span style="color:#d81b3a">KRWI</span>',`<div class="logo">${pix('coin')}${pix('seven')}${pix('skull')}</div><p>Właściciel automatu żąda czynszu. Co kilka spinów musisz mieć wymaganą kwotę – inaczej <span class="red">eksmisja</span>.</p><ul><li>Symbole punktują przez <span class="gld">sąsiedztwo</span> (także po skosie).</li><li>Po każdym spinie dodaj 1 z 3 symboli albo pomiń za przerzut.</li><li>Za czynsz i symbole epickie dostajesz <span class="grn">PU</span> do drzewka.</li></ul>`,[['GRAJ','pri',1]]);
+ if(BUILD.indexOf('BUILD')<0)setInfo(`Wersja <b>${BUILD}</b>. Dotknij symbolu, by poznać jego działanie.`);
  $('mute').style.display='block';SFX.pick();
 })();
 }
