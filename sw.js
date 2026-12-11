@@ -1,4 +1,4 @@
-// Service worker gry "Czynsz Krwi".
+// Service worker gry "Panteon".
 // Strategia: sieć najpierw (zawsze najnowsza wersja, gdy jest internet), pamięć podręczna jako zapas offline.
 // Workflow wdrożenia podmienia __BUILD__ na skrót commita, więc każdy deploy = nowy plik = automatyczna aktualizacja.
 const BUILD = '__BUILD__';
